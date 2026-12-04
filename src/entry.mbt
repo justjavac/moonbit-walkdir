@@ -1,9 +1,10 @@
 ///|
 /// Describes whether a walked entry is a file or a directory.
+#derive(Eq, Debug, ToJson)
 pub(all) enum EntryKind {
   File
   Dir
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 pub extend EntryKind with Eq::{equal, not_equal}
@@ -31,11 +32,12 @@ pub impl Show for EntryKind with fn output(kind, logger) {
 /// `path` is the full path returned by the walker, `depth` is the nesting level
 /// relative to the requested root, and `kind` tells whether the entry is a file
 /// or directory.
+#derive(Eq, Debug, ToJson)
 pub(all) struct DirEntry {
   path : String
   depth : Int32
   kind : EntryKind
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 pub extend DirEntry with Eq::{equal, not_equal}

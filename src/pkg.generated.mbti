@@ -3,47 +3,51 @@ package "justjavac/walkdir"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn walk(String, include_root? : Bool, include_dirs? : Bool, max_depth? : Int, sort? : Bool) -> Array[DirEntry] raise
+pub fn walk(String, include_root? : Bool, include_dirs? : Bool, max_depth? : Int32, sort? : Bool) -> Array[DirEntry] raise
 
-pub fn walk_files(String, max_depth? : Int, sort? : Bool) -> Array[String] raise
+pub fn walk_files(String, max_depth? : Int32, sort? : Bool) -> Array[String] raise
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror WalkError {
   NotFound(String)
   NotDirectory(String)
-} derive(@debug.Debug)
+}
 pub fn WalkError::output(Self, &Logger) -> Unit
 pub fn WalkError::to_repr(Self) -> @debug.Repr
 pub fn WalkError::to_string(Self) -> String
 pub impl Show for WalkError
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct DirEntry {
   path : String
-  depth : Int
+  depth : Int32
   kind : EntryKind
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn DirEntry::equal(Self, Self) -> Bool
 pub fn DirEntry::is_dir(Self) -> Bool
 pub fn DirEntry::is_file(Self) -> Bool
 pub fn DirEntry::not_equal(Self, Self) -> Bool
 pub fn DirEntry::output(Self, &Logger) -> Unit
-pub fn DirEntry::to_json(Self) -> Json
+pub fn DirEntry::to_json(Self) -> @json.Json
 pub fn DirEntry::to_repr(Self) -> @debug.Repr
 pub fn DirEntry::to_string(Self) -> String
 pub impl Show for DirEntry
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum EntryKind {
   File
   Dir
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn EntryKind::equal(Self, Self) -> Bool
 pub fn EntryKind::not_equal(Self, Self) -> Bool
 pub fn EntryKind::output(Self, &Logger) -> Unit
-pub fn EntryKind::to_json(Self) -> Json
+pub fn EntryKind::to_json(Self) -> @json.Json
 pub fn EntryKind::to_repr(Self) -> @debug.Repr
 pub fn EntryKind::to_string(Self) -> String
 pub impl Show for EntryKind

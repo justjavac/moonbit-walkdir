@@ -1,9 +1,10 @@
 ///|
 /// Describes errors raised before traversal starts.
+#derive(Debug)
 pub(all) suberror WalkError {
   NotFound(String)
   NotDirectory(String)
-} derive(Debug)
+}
 
 ///|
 pub extend WalkError with @debug.Debug::{to_repr}
